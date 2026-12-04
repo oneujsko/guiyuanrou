@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>桂圆肉 · 场照后期</title>
+<meta name="description" content="场照后期 / 双张合成 / 原图质感提升。修脸、补型、调色、液化、扩图，接单中。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="桂圆肉 · 场照后期">
+<meta property="og:description" content="场照后期 / 双张合成 / 原图质感提升。">
+<meta name="theme-color" content="#ffffff">
+<script>window.__PAGE_V='v1'</script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#ffffff; --paper:#f6f4f2; --ink:#161016; --dim:#8b8590;
+  --pink:#e8487f; --violet:#6d54ff; --sun:#ffb347;
+  --line:rgba(20,10,20,.10); --line2:rgba(20,10,20,.055);
+  --sh:0 18px 50px -24px rgba(20,10,30,.22);
+}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:"PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  -webkit-font-smoothing:antialiased; overflow-x:hidden;
+}
+::selection{background:#ffd9e6;color:#161016}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+
+/* 开场幕布 */
+#loader{position:fixed;inset:0;z-index:80;background:#fff;display:grid;place-items:center;
+  animation:loadOut 1s cubic-bezier(.76,0,.24,1) 1.05s forwards}
+#loader span{font-size:12px;letter-spacing:.62em;color:#161016;opacity:0;
+  animation:lfade .75s .12s forwards}
+#loader i{position:absolute;bottom:0;left:0;height:2px;width:0;display:block;
+  background:linear-gradient(90deg,var(--pink),var(--violet),var(--sun));
+  animation:lload 1.05s cubic-bezier(.3,.8,.4,1) forwards}
+@keyframes lfade{to{opacity:1}}
+@keyframes lload{to{width:100%}}
+@keyframes loadOut{to{transform:translateY(-100%)}}
+
+/* 滚动进度 */
+#prog{position:fixed;top:0;left:0;height:2px;width:0;z-index:40;
+  background:linear-gradient(90deg,var(--pink),var(--violet),var(--sun))}
+
+/* 背景 */
+#bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+#bg .orb{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55}
+#bg .o1{width:60vmax;height:60vmax;left:-18vmax;top:-22vmax;
+  background:radial-gradient(circle,#ffe3ee,transparent 68%);animation:d1 26s ease-in-out infinite}
+#bg .o2{width:50vmax;height:50vmax;right:-16vmax;top:18vh;
+  background:radial-gradient(circle,#eae4ff,transparent 68%);animation:d2 32s ease-in-out infinite}
+#bg .o3{width:46vmax;height:46vmax;left:24vw;bottom:-22vmax;
+  background:radial-gradient(circle,#fff2da,transparent 68%);animation:d3 38s ease-in-out infinite}
+@keyframes d1{50%{transform:translate(8vmax,6vmax) scale(1.1)}}
+@keyframes d2{50%{transform:translate(-7vmax,-5vmax) scale(1.08)}}
+@keyframes d3{50%{transform:translate(5vmax,-7vmax) scale(1.14)}}
+#dots{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.5;
+  background-image:radial-gradient(rgba(20,10,20,.11) 1px,transparent 1px);
+  background-size:26px 26px;
+  mask-image:radial-gradient(circle at 50% 26%,#000 8%,transparent 66%);
+  -webkit-mask-image:radial-gradient(circle at 50% 26%,#000 8%,transparent 66%)}
+#spot{position:fixed;width:620px;height:620px;border-radius:50%;pointer-events:none;z-index:1;
+  background:radial-gradient(circle,rgba(232,72,127,.075),transparent 62%);
+  transform:translate(-50%,-50%);opacity:0;transition:opacity .5s}
+#pc{position:fixed;inset:0;z-index:1;pointer-events:none}
+
+.wrap{position:relative;z-index:2;max-width:1080px;margin:0 auto;padding:0 22px}
+
+/* 顶栏 */
+.top{position:fixed;top:0;left:0;right:0;z-index:30;display:flex;align-items:center;justify-content:space-between;
+  padding:16px 24px;font-size:12.5px;letter-spacing:.16em;color:var(--dim);
+  background:linear-gradient(180deg,rgba(255,255,255,.92),rgba(255,255,255,0));
+  backdrop-filter:blur(8px)}
+.top b{color:var(--ink);letter-spacing:.34em;font-weight:700}
+.top .dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:#2ec07a;margin-right:8px;
+  box-shadow:0 0 0 3px rgba(46,192,122,.16);animation:pulse 2.2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 7px rgba(46,192,122,0)}}
+@media(max-width:520px){.top{padding:12px 16px;font-size:11px;letter-spacing:.08em}.top .r{display:none}}
+
+/* HERO */
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;
+  text-align:center;position:relative;padding:120px 0 80px}
+.kicker{font-size:11.5px;letter-spacing:.52em;color:var(--dim);display:flex;gap:14px;align-items:center;margin-bottom:30px}
+.kicker i{width:40px;height:1px;display:block;background:linear-gradient(90deg,transparent,var(--pink))}
+.kicker i:last-child{background:linear-gradient(270deg,transparent,var(--pink))}
+h1{font-size:clamp(54px,14vw,140px);line-height:.9;font-weight:800;letter-spacing:.01em;color:var(--ink)}
+h1 .ch{display:inline-block;transform:translateY(110%) rotate(5deg);opacity:0;
+  animation:rise 1s cubic-bezier(.19,1,.22,1) forwards}
+@keyframes rise{to{transform:none;opacity:1}}
+.rule{margin-top:26px;width:0;height:3px;border-radius:3px;display:block;
+  background:linear-gradient(90deg,var(--pink),var(--violet),var(--sun));animation:grow 1.3s .9s cubic-bezier(.19,1,.22,1) forwards}
+@keyframes grow{to{width:96px}}
+.sub{margin-top:22px;font-size:clamp(13px,3.5vw,16px);color:#5f5964;letter-spacing:.26em}
+.hero-cta{margin-top:46px;display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+.btn{position:relative;padding:15px 32px;border-radius:100px;font-size:14px;letter-spacing:.1em;
+  border:1px solid rgba(20,10,20,.18);overflow:hidden;transition:.35s;background:#fff}
+.btn span{position:relative;z-index:2;transition:.35s}
+.btn::before{content:"";position:absolute;inset:0;background:var(--ink);transform:translateY(101%);transition:.4s cubic-bezier(.19,1,.22,1)}
+.btn:hover::before{transform:none}
+.btn:hover span{color:#fff}
+.btn:hover{transform:translateY(-2px);box-shadow:0 18px 36px -18px rgba(20,10,20,.55)}
+.btn.g{border-color:rgba(20,10,20,.1);color:#5f5964}
+.scroll-hint{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);font-size:10.5px;letter-spacing:.34em;color:#b3aeb8}
+.scroll-hint::after{content:"";display:block;width:1px;height:40px;margin:12px auto 0;
+  background:linear-gradient(var(--pink),transparent);animation:drop 1.9s infinite}
+@keyframes drop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}
+  51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* 节 */
+section{padding:104px 0;position:relative}
+.head{margin-bottom:54px}
+.head .num{font-size:11px;letter-spacing:.42em;color:var(--pink);margin-bottom:16px;font-weight:600}
+.head h2{font-size:clamp(27px,6.4vw,42px);font-weight:800;letter-spacing:.01em;line-height:1.2;position:relative;display:inline-block}
+.head h2::after{content:"";position:absolute;left:0;bottom:-10px;height:3px;width:0;border-radius:3px;
+  background:linear-gradient(90deg,var(--pink),var(--violet));transition:width 1s cubic-bezier(.19,1,.22,1) .25s}
+.head.in h2::after{width:100%}
+.head p{margin-top:16px;color:#6f6875;font-size:14px;line-height:1.95;max-width:520px}
+
+/* 入场 */
+.rv{opacity:0;transform:translateY(36px);
+  transition:opacity 1s cubic-bezier(.19,1,.22,1),transform 1s cubic-bezier(.19,1,.22,1)}
+.rv.in{opacity:1;transform:none}
+
+/* 对比卡 */
+.grid-g{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+@media(max-width:680px){.grid-g{grid-template-columns:1fr;gap:16px}}
+.cmp{position:relative;aspect-ratio:4/5;overflow:hidden;border-radius:18px;background:var(--paper);
+  cursor:ew-resize;touch-action:pan-y;user-select:none;box-shadow:var(--sh);
+  transition:box-shadow .5s,transform .5s;clip-path:inset(9% 5% 9% 5% round 18px)}
+.cmp.in{clip-path:inset(0 0 0 0 round 18px);transition:clip-path 1.2s cubic-bezier(.19,1,.22,1),box-shadow .5s,transform .5s}
+.cmp:hover{box-shadow:0 26px 64px -28px rgba(20,10,30,.34);transform:translateY(-3px)}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;
+  transform:scale(1.1);transition:transform 1.6s cubic-bezier(.19,1,.22,1)}
+.cmp.in img{transform:scale(1)}
+.cmp .after{clip-path:inset(0 0 0 var(--p,50%))}
+.cmp .bar{position:absolute;top:0;bottom:0;left:var(--p,50%);width:2px;background:#fff;pointer-events:none;
+  box-shadow:0 0 0 .5px rgba(0,0,0,.10),0 0 22px rgba(255,255,255,.9)}
+.cmp .knob{position:absolute;top:50%;left:var(--p,50%);transform:translate(-50%,-50%);
+  width:46px;height:46px;border-radius:50%;background:#fff;pointer-events:none;display:grid;place-items:center;
+  color:#2a2330;font-size:12px;letter-spacing:-1px;
+  box-shadow:0 8px 24px -6px rgba(20,10,30,.45),0 0 0 1px rgba(20,10,20,.06)}
+.cmp .tag{position:absolute;top:14px;font-size:10px;letter-spacing:.22em;padding:6px 11px;border-radius:100px;
+  background:rgba(255,255,255,.9);color:#4a4450;pointer-events:none;
+  box-shadow:0 4px 14px -6px rgba(20,10,30,.3)}
+.cmp .tag.l{left:14px}
+.cmp .tag.r{right:14px;color:var(--pink)}
+
+/* 价目 */
+.price{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:20px}
+.card{position:relative;padding:38px 30px;border-radius:22px;background:#fff;overflow:hidden;
+  box-shadow:0 1px 0 rgba(20,10,20,.06),var(--sh);
+  transition:transform .5s cubic-bezier(.19,1,.22,1),box-shadow .5s}
+.card:hover{transform:translateY(-7px);box-shadow:0 34px 70px -30px rgba(20,10,30,.36)}
+.card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;
+  background:linear-gradient(180deg,var(--pink),var(--violet));transform:scaleY(.18);transform-origin:top;
+  transition:transform .55s cubic-bezier(.19,1,.22,1)}
+.card:hover::before{transform:none}
+.card .k{font-size:11px;letter-spacing:.32em;color:var(--dim);font-weight:600}
+.card .v{margin-top:18px;font-size:48px;font-weight:800;letter-spacing:-.03em;line-height:1;color:var(--ink)}
+.card .v small{font-size:15px;font-weight:500;color:var(--dim);margin-left:8px;letter-spacing:.04em}
+.card ul{margin-top:24px;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.card li{font-size:12px;color:#4b4551;padding:7px 12px;border-radius:100px;
+  background:var(--paper);transition:.3s}
+.card:hover li{background:#fff6f9}
+.card .note{margin-top:20px;font-size:12px;color:var(--dim);line-height:1.85}
+
+/* 须知 */
+.rules{border-top:1px solid var(--line)}
+.rules div{display:grid;grid-template-columns:44px 1fr;gap:18px;padding:26px 4px;
+  border-bottom:1px solid var(--line2);transition:padding .4s,background .4s}
+.rules div:hover{padding-left:16px;background:linear-gradient(90deg,rgba(232,72,127,.045),transparent)}
+.rules b{font-size:12px;color:var(--pink);letter-spacing:.08em;padding-top:4px;font-weight:700}
+.rules p{font-size:14.5px;line-height:1.9;color:#4a4450}
+
+/* 联系 */
+.contact{text-align:center;padding:118px 0 96px}
+.contact .big{font-size:clamp(32px,8vw,60px);font-weight:800;line-height:1.12;letter-spacing:.01em}
+.contact .big span{display:inline-block;opacity:0;transform:translateY(26px) rotate(4deg);
+  transition:opacity .8s cubic-bezier(.19,1,.22,1),transform .8s cubic-bezier(.19,1,.22,1)}
+.contact .big.in span{opacity:1;transform:none}
+.contact .big em{font-style:normal;background:linear-gradient(100deg,var(--pink),var(--violet));
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.contact .lead{margin-top:20px;color:#6f6875;font-size:13.5px;letter-spacing:.12em}
+.contact .id{margin-top:28px;display:inline-flex;align-items:center;gap:12px;padding:13px 24px;border-radius:100px;
+  background:var(--ink);color:#fff;font-size:15px;letter-spacing:.16em;
+  transition:transform .4s,box-shadow .4s}
+.contact .id:hover{transform:translateY(-3px);box-shadow:0 20px 40px -20px rgba(20,10,20,.7)}
+.contact .id b{color:#ffb7d2;font-weight:700}
+
+/* marquee */
+.mq{overflow:hidden;border-top:1px solid var(--line2);border-bottom:1px solid var(--line2);
+  padding:17px 0;background:var(--paper);position:relative;z-index:2}
+.mq div{display:flex;gap:44px;white-space:nowrap;font-size:11.5px;letter-spacing:.42em;color:#a8a2ad;
+  animation:mq 28s linear infinite}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+footer{position:relative;z-index:2;text-align:center;padding:36px 22px 48px;font-size:11px;letter-spacing:.2em;color:#b8b2bd}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none}h1 .ch{opacity:1;transform:none}.rule{width:96px}}
+</style>
+</head>
+<body>
+<div id="loader"><span>桂 圆 肉 · 场 照 后 期</span><i></i></div>
+<div id="prog"></div>
+<div id="bg"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div></div>
+<div id="dots"></div>
+<canvas id="pc"></canvas>
+<div id="spot"></div>
+
+<div class="top">
+  <span><i class="dot"></i>接单中</span>
+  <b>桂圆肉</b>
+  <span class="r">场照后期</span>
+</div>
+
+<header class="hero">
+  <div class="kicker"><i></i>COSPHOTO RETOUCH<i></i></div>
+  <h1 id="title" aria-label="场照后期"></h1>
+  <i class="rule"></i>
+  <p class="sub">修脸 · 补型 · 调色 · 液化 · 合成 · 扩图</p>
+  <div class="hero-cta">
+    <a class="btn" href="#work"><span>看成图</span></a>
+    <a class="btn g" href="#price"><span>价目与排单</span></a>
+  </div>
+  <div class="scroll-hint">SCROLL</div>
+</header>
+
+<section id="work">
+  <div class="wrap">
+    <div class="head rv">
+      <div class="num">01 / 作品</div>
+      <h2>拖动看前后</h2>
+      <p>左边是原片，右边是成图。手指或鼠标往中间一滑，就知道后期差在哪。</p>
+    </div>
+    <div class="grid-g">
+      <div class="cmp rv" data-i="1"><img class="before" src="images/p1-a.jpg" alt=""><img class="after" src="images/p1-b.jpg" alt=""><div class="bar"></div><div class="knob">◀▶</div><span class="tag l">原片</span><span class="tag r">成图</span></div>
+      <div class="cmp rv" data-i="2"><img class="before" src="images/p2-a.jpg" alt=""><img class="after" src="images/p2-b.jpg" alt=""><div class="bar"></div><div class="knob">◀▶</div><span class="tag l">原片</span><span class="tag r">成图</span></div>
+      <div class="cmp rv" data-i="3"><img class="before" src="images/p3-a.jpg" alt=""><img class="after" src="images/p3-b.jpg" alt=""><div class="bar"></div><div class="knob">◀▶</div><span class="tag l">原片</span><span class="tag r">成图</span></div>
+      <div class="cmp rv" data-i="4"><img class="before" src="images/p4-a.jpg" alt=""><img class="after" src="images/p4-b.jpg" alt=""><div class="bar"></div><div class="knob">◀▶</div><span class="tag l">原片</span><span class="tag r">成图</span></div>
+      <div class="cmp rv" data-i="5"><img class="before" src="images/p5-a.jpg" alt=""><img class="after" src="images/p5-b.jpg" alt=""><div class="bar"></div><div class="knob">◀▶</div><span class="tag l">原片</span><span class="tag r">成图</span></div>
+      <div class="cmp rv" data-i="6"><img class="before" src="images/p6-a.jpg" alt=""><img class="after" src="images/p6-b.jpg" alt=""><div class="bar"></div><div class="knob">◀▶</div><span class="tag l">原片</span><span class="tag r">成图</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="mq"><div>
+  <span>场照后期</span><span>·</span><span>双张合成</span><span>·</span><span>原图质感提升</span><span>·</span><span>扩图</span><span>·</span><span>大面积调色</span><span>·</span>
+  <span>场照后期</span><span>·</span><span>双张合成</span><span>·</span><span>原图质感提升</span><span>·</span><span>扩图</span><span>·</span><span>大面积调色</span><span>·</span>
+</div></div>
+
+<section id="price">
+  <div class="wrap">
+    <div class="head rv">
+      <div class="num">02 / 价目</div>
+      <h2>两档，都写在这</h2>
+      <p>这个价是全包的，不会修到一半再加钱。真有超出范围的，我会提前说。</p>
+    </div>
+    <div class="price">
+      <div class="card rv">
+        <div class="k">全包</div>
+        <div class="v"><span class="n" data-n="25">25</span><small>r / 张</small></div>
+        <ul>
+          <li>修脸</li><li>修型</li><li>补头发</li><li>大面积调色</li>
+          <li>身材液化</li><li>原图质感提升</li><li>扩图</li><li>小改光</li>
+        </ul>
+        <p class="note">会用 AI 辅助，但不会让 AI 的痕迹留在脸上。</p>
+      </div>
+      <div class="card rv">
+        <div class="k">双张合成</div>
+        <div class="v"><span class="n" data-n="8">8</span><small>r / 组</small></div>
+        <ul><li>两张拼一张</li><li>气氛统一</li><li>接缝藏好</li></ul>
+        <p class="note">下面展示的成图，基本都做过合成。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="rules">
+  <div class="wrap">
+    <div class="head rv">
+      <div class="num">03 / 须知</div>
+      <h2>先说清楚，省来回</h2>
+    </div>
+    <div class="rules">
+      <div class="rv"><b>01</b><p>前期约拍不含妆造，也别迟到。迟到了能拍的时间就短，能救的也少。</p></div>
+      <div class="rv"><b>02</b><p>原片糊、大面积遮挡面部或眼睛的，先来问一句我再接。这种我修不出来。</p></div>
+      <div class="rv"><b>03</b><p>先咨询再排单。想要什么效果请在排单时说清楚，修完再改是另一遍活。</p></div>
+      <div class="rv"><b>04</b><p>带原图来，说清需求，付定金才算排上号。定金多少问我就行。</p></div>
+      <div class="rv"><b>05</b><p>超出上面范围的（比如整张脸重画），提前讲，我们商量着来。</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="contact">
+  <div class="wrap">
+    <div class="big rv">排单找我<em>。</em></div>
+    <div class="lead rv">带原图来，说清楚要什么效果</div>
+    <div class="id rv">昵称 <b>wiatr</b></div>
+  </div>
+</div>
+
+<footer>© 桂圆肉 · 场照后期</footer>
+
+<script>
+/* 标题逐字 */
+document.getElementById('title').innerHTML =
+  [...'场照后期'].map((c,i)=>`<span class="ch" style="animation-delay:${.14*i+.15}s">${c}</span>`).join('');
+
+/* 入场 */
+const io=new IntersectionObserver(es=>{
+  es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}});
+},{threshold:.14,rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%3)*90+'ms';io.observe(el)});
+
+/* 滚动进度 */
+const prog=document.getElementById('prog');
+addEventListener('scroll',()=>{
+  const h=document.documentElement;
+  const p=h.scrollTop/(h.scrollHeight-h.clientHeight||1);
+  prog.style.width=(p*100)+'%';
+},{passive:true});
+
+/* 对比滑块 */
+document.querySelectorAll('.cmp').forEach((cmp,idx)=>{
+  cmp.style.setProperty('--p','48%');
+  const set=v=>cmp.style.setProperty('--p',Math.max(0,Math.min(100,v))+'%');
+  let drag=false;
+  const pos=e=>{const r=cmp.getBoundingClientRect();
+    const x=(e.touches?e.touches[0].clientX:e.clientX)-r.left;return x/r.width*100};
+  const down=e=>{drag=true;set(pos(e))};
+  const move=e=>{if(!drag)return;set(pos(e));if(e.touches)e.preventDefault()};
+  const up=()=>drag=false;
+  cmp.addEventListener('mousedown',e=>{e.preventDefault();down(e)});
+  cmp.addEventListener('touchstart',down,{passive:true});
+  addEventListener('mousemove',move);
+  cmp.addEventListener('touchmove',move,{passive:false});
+  addEventListener('mouseup',up);
+  cmp.addEventListener('touchend',up);
+
+  const auto=new IntersectionObserver(es=>{
+    es.forEach(e=>{
+      if(!e.isIntersecting)return;
+      auto.unobserve(cmp);
+      setTimeout(()=>{
+        let f=0;
+        const step=()=>{
+          f++;const k=f/44;
+          const v=k<.5?48+(20-48)*(k*2):20+(48-20)*((k-.5)*2);
+          set(v);
+          if(f<44)requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      },280+idx*110);
+    });
+  },{threshold:.45});
+  auto.observe(cmp);
+});
+
+/* 鼠标光晕 */
+const spot=document.getElementById('spot');
+let sx=0,sy=0,cx=0,cy=0;
+addEventListener('mousemove',e=>{sx=e.clientX;sy=e.clientY;spot.style.opacity=1});
+(function loop(){cx+=(sx-cx)*.08;cy+=(sy-cy)*.08;
+  spot.style.left=cx+'px';spot.style.top=cy+'px';requestAnimationFrame(loop)})();
+addEventListener('mouseleave',()=>spot.style.opacity=0);
+
+/* 联系标题逐字 */
+const big=document.querySelector('.contact .big');
+if(big){
+  const t=big.textContent.trim();
+  big.innerHTML=[...t].map((c,i)=>`<span style="transition-delay:${i*70}ms">${c}</span>`).join('');
+}
+
+/* 数字滚动 */
+document.querySelectorAll('.n').forEach(el=>{
+  const target=+el.dataset.n;
+  const ob=new IntersectionObserver(es=>{
+    es.forEach(e=>{
+      if(!e.isIntersecting)return;
+      ob.unobserve(el);
+      let f=0,stamp=null;
+      const run=ts=>{
+        if(!stamp)stamp=ts;
+        const k=Math.min(1,(ts-stamp)/900);
+        const ease=1-Math.pow(1-k,3);
+        el.textContent=Math.round(target*ease);
+        if(k<1)requestAnimationFrame(run);
+      };
+      requestAnimationFrame(run);
+    });
+  },{threshold:.6});
+  ob.observe(el);
+});
+
+/* 卡片轻微跟随 */
+document.querySelectorAll('.card').forEach(c=>{
+  c.addEventListener('mousemove',e=>{
+    const r=c.getBoundingClientRect();
+    const x=(e.clientX-r.left)/r.width-.5;
+    const y=(e.clientY-r.top)/r.height-.5;
+    c.style.transform=`translateY(-7px) rotateX(${-y*5}deg) rotateY(${x*6}deg)`;
+    c.style.transformStyle='preserve-3d';
+  });
+  c.addEventListener('mouseleave',()=>{c.style.transform=''});
+});
+
+/* 背景视差 */
+const orbs=[...document.querySelectorAll('#bg .orb')];
+addEventListener('scroll',()=>{
+  const y=scrollY;
+  orbs.forEach((o,i)=>{o.style.translate=`0 ${y*(0.05+i*0.035)}px`});
+},{passive:true});
+
+/* 漂浮粒子 */
+(function(){
+  const cv=document.getElementById('pc');
+  if(!cv||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  const ctx=cv.getContext('2d');
+  let W=0,H=0,dpr=Math.min(devicePixelRatio||1,2);
+  const N=34,ps=[];
+  const colors=['rgba(232,72,127,','rgba(109,84,255,','rgba(255,179,71,'];
+  function resize(){
+    W=cv.clientWidth;H=cv.clientHeight;
+    cv.width=W*dpr;cv.height=H*dpr;
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+  }
+  addEventListener('resize',resize);resize();
+  for(let i=0;i<N;i++){
+    ps.push({
+      x:Math.random()*W, y:Math.random()*H,
+      r:Math.random()*2.2+.7,
+      vy:-(Math.random()*.28+.08),
+      ph:Math.random()*Math.PI*2,
+      amp:Math.random()*.5+.2,
+      c:colors[i%3],
+      a:Math.random()*.28+.10
+    });
+  }
+  let t=0;
+  (function loop(){
+    t+=.012;
+    ctx.clearRect(0,0,W,H);
+    for(const p of ps){
+      p.y+=p.vy;
+      if(p.y<-10){p.y=H+10;p.x=Math.random()*W}
+      const x=p.x+Math.sin(t+p.ph)*p.amp*22;
+      ctx.beginPath();
+      ctx.fillStyle=p.c+p.a+')';
+      ctx.arc(x,p.y,p.r,0,Math.PI*2);
+      ctx.fill();
+    }
+    requestAnimationFrame(loop);
+  })();
+})();
+
+/* 图片缺失兜底 */
+document.querySelectorAll('.cmp img').forEach(img=>{
+  img.addEventListener('error',()=>{
+    img.style.display='none';
+    const c=img.parentElement;
+    if(!c.querySelector('.ph')){
+      const d=document.createElement('div');
+      d.className='ph';
+      d.style.cssText='position:absolute;inset:0;display:grid;place-items:center;font-size:12px;letter-spacing:.2em;color:#b3aeb8;background:#f6f4f2';
+      d.textContent=img.classList.contains('after')?'待换成图':'待换原片';
+      c.appendChild(d);
+    }
+  });
+});
+</script>
+</body>
+</html>
