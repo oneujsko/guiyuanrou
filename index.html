@@ -9,7 +9,7 @@
 <meta property="og:title" content="桂圆肉 · 场照后期">
 <meta property="og:description" content="场照后期 / 双张合成 / 原图质感提升。">
 <meta name="theme-color" content="#ffffff">
-<script>window.__PAGE_V='20261205g'</script>
+<script>window.__PAGE_V='20261205h'</script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 :root{
@@ -134,9 +134,15 @@ section{padding:104px 0;position:relative}
 #lb .lbstage{position:relative;line-height:0;touch-action:none}
 #lb img.aft{display:block;max-width:94vw;max-height:80svh;object-fit:contain;border-radius:4px;
   box-shadow:0 30px 80px -30px rgba(20,10,20,.38)}
-#lb img.bef{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;
-  transition:opacity .18s;border-radius:4px}
-#lb.hold img.bef{opacity:1}
+#lb .lbstage{--p:50%}
+#lb img.bef{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;border-radius:4px;
+  clip-path:inset(0 calc(100% - var(--p)) 0 0);transition:none}
+#lb .splitbar{position:absolute;top:0;bottom:0;left:var(--p);width:2px;display:block;background:#fff;
+  pointer-events:none;box-shadow:0 0 0 .5px rgba(0,0,0,.12),0 0 18px rgba(255,255,255,.9)}
+#lb .splitknob{position:absolute;top:50%;left:var(--p);transform:translate(-50%,-50%);width:54px;height:54px;
+  border-radius:50%;background:#fff;display:grid;place-items:center;color:#2a2330;font-size:13px;
+  letter-spacing:-1px;pointer-events:none;
+  box-shadow:0 8px 24px -6px rgba(20,10,30,.45),0 0 0 1px rgba(20,10,20,.06)}
 #lb .lbhint{position:absolute;top:20px;left:0;right:0;text-align:center;font-size:11px;
   letter-spacing:.18em;color:#a8a2ad}
 #lb .lbhint i{font-style:normal;display:inline-block;padding:7px 13px;border-radius:100px;background:#f2eef4;color:#6f6875}
@@ -277,8 +283,8 @@ footer{position:relative;z-index:2;text-align:center;padding:36px 22px 48px;font
   <div class="wrap">
     <div class="head rv">
       <div class="num">01 / 作品</div>
-      <h2>点开看，按住对比</h2>
-      <p>点一张打开大图，左右滑看下一张；想对比就按住不放，松手回到成图。</p>
+      <h2>点开看，拖着比</h2>
+      <p>点一张打开大图，拖动中间那条线，左边原片右边成图；左右箭头换下一张。</p>
     </div>
     <div class="gal" id="gal">
       <button class="it rv" data-i="1"><img src="images/p1-b.jpg" alt="作品 1"></button>
@@ -350,10 +356,11 @@ footer{position:relative;z-index:2;text-align:center;padding:36px 22px 48px;font
 <footer>© 桂圆肉 · 场照后期</footer>
 
 <div id="lb">
-  <div class="lbhint"><i>左右滑换张 · 按住看原片</i></div>
+  <div class="lbhint"><i>拖动中间那条线 · 左边原片 右边成图</i></div>
   <div class="lbstage">
     <img class="aft" id="lbA" alt="">
     <img class="bef" id="lbB" alt="">
+    <i class="splitbar"></i><span class="splitknob">↔</span>
   </div>
   <div class="lbnum" id="lbnum"></div>
   <button class="nav prev" id="lbprev" aria-label="上一张">‹</button>
@@ -395,6 +402,7 @@ function render(){
   a.src=srcOf(idx,'b'); b.src=srcOf(idx,'a');
   lbA.src=a.src; lbB.src=b.src;
   lbnum.textContent=((((idx%N)+N)%N)+1)+' / '+N;
+  const st=lbox.querySelector('.lbstage'); if(st) st.style.setProperty('--p','50%');
   /* 预载相邻两张，翻的时候不空 */
   new Image().src=srcOf(idx+1,'b');
   new Image().src=srcOf(idx-1,'b');
@@ -416,26 +424,27 @@ if(lbox){
   lbox.addEventListener('click',e=>{ if(e.target===lbox) closeLB(); });
 
   const stage=lbox.querySelector('.lbstage');
-  let sx=0,sy=0,dx=0,holdTimer=null,holding=false;
+  let drag=false;
+  const setP=x=>{
+    const r=stage.getBoundingClientRect();
+    if(!r.width)return;
+    const p=Math.max(0,Math.min(100,(x-r.left)/r.width*100));
+    stage.style.setProperty('--p',p.toFixed(2)+'%');
+  };
   stage.addEventListener('pointerdown',e=>{
-    sx=e.clientX; sy=e.clientY; dx=0;
-    holdTimer=setTimeout(()=>{holding=true;lbox.classList.add('hold')},260);
+    drag=true;
+    try{stage.setPointerCapture(e.pointerId)}catch(_){}
+    setP(e.clientX);
   });
   stage.addEventListener('pointermove',e=>{
-    dx=e.clientX-sx;
-    if(Math.abs(dx)>8||Math.abs(e.clientY-sy)>8){
-      clearTimeout(holdTimer);
-      if(holding){holding=false;lbox.classList.remove('hold')}
-      if(Math.abs(dx)>40){ const step=dx<0?1:-1; dx=0; sx=e.clientX; openLB(idx+step); }
-    }
+    if(!drag)return;
+    e.preventDefault();
+    setP(e.clientX);
   });
-  const finish=()=>{
-    clearTimeout(holdTimer);
-    if(holding){holding=false;lbox.classList.remove('hold')}
-    dx=0;
-  };
-  stage.addEventListener('pointerup',finish);
-  stage.addEventListener('pointercancel',finish);
+  ['pointerup','pointercancel'].forEach(t=>stage.addEventListener(t,e=>{
+    drag=false;
+    try{stage.releasePointerCapture(e.pointerId)}catch(_){}
+  }));
   document.addEventListener('keydown',e=>{
     if(!lbox.classList.contains('on'))return;
     if(e.key==='Escape')closeLB();
