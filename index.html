@@ -9,7 +9,7 @@
 <meta property="og:title" content="桂圆肉 · 场照后期">
 <meta property="og:description" content="场照后期 / 双张合成 / 原图质感提升。">
 <meta name="theme-color" content="#ffffff">
-<script>window.__PAGE_V='20261205f'</script>
+<script>window.__PAGE_V='20261205g'</script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 :root{
@@ -26,7 +26,8 @@ body{
 }
 ::selection{background:#ffd9e6;color:#161016}
 a{color:inherit;text-decoration:none}
-img{display:block;max-width:100%}
+img{display:block;max-width:100%;-webkit-touch-callout:none;-webkit-user-drag:none;user-select:none}
+img{pointer-events:none}
 
 /* 开场幕布 */
 #loader{position:fixed;inset:0;z-index:80;background:#fff;display:grid;place-items:center;
@@ -541,8 +542,13 @@ addEventListener('scroll',()=>{
   })();
 })();
 
-/* 版本自检：改完自己切新版，地址不变 */
-fetch('version.json?t='+Date.now(),{cache:'no-store'})
+/* 防另存：右键菜单 + 拖拽 */
+document.addEventListener('contextmenu',e=>{
+  if(e.target.tagName==='IMG'||e.target.closest('.it')||e.target.closest('#lb')) e.preventDefault();
+});
+document.addEventListener('dragstart',e=>{ if(e.target.tagName==='IMG') e.preventDefault(); });
+
+/* 版本自检：改完自己切新版，地址不变 */fetch('version.json?t='+Date.now(),{cache:'no-store'})
   .then(r=>r.json())
   .then(j=>{ if(j.v && j.v!==window.__PAGE_V) location.replace(location.pathname+'?v='+j.v); })
   .catch(()=>{});
