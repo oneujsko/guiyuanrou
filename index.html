@@ -9,7 +9,7 @@
 <meta property="og:title" content="桂圆肉 · 场照后期">
 <meta property="og:description" content="场照后期 / 双张合成 / 原图质感提升。">
 <meta name="theme-color" content="#ffffff">
-<script>window.__PAGE_V='20261205c'</script>
+<script>window.__PAGE_V='20261205d'</script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 :root{
@@ -125,23 +125,43 @@ section{padding:104px 0;position:relative}
   transition:opacity 1s cubic-bezier(.19,1,.22,1),transform 1s cubic-bezier(.19,1,.22,1)}
 .rv.in{opacity:1;transform:none}
 
-/* 大图 */
+/* 大图查看器 */
 #lb{position:fixed;inset:0;z-index:90;background:rgba(255,255,255,.985);display:none;
-  align-items:center;justify-content:center;flex-direction:column;
-  animation:lbin .35s cubic-bezier(.19,1,.22,1)}
+  flex-direction:column;align-items:center;justify-content:center;animation:lbin .3s ease}
 #lb.on{display:flex}
 @keyframes lbin{from{opacity:0}to{opacity:1}}
-#lb img{max-width:94vw;max-height:82svh;object-fit:contain;border-radius:6px;
-  box-shadow:0 30px 80px -30px rgba(20,10,20,.4)}
-#lb .lbhint{position:absolute;top:22px;left:0;right:0;text-align:center;font-size:11px;
-  letter-spacing:.24em;color:#a8a2ad}
-#lb .lbnum{position:absolute;bottom:26px;left:0;right:0;text-align:center;font-size:12px;
-  letter-spacing:.22em;color:#6f6875}
+#lb .lbstage{position:relative;line-height:0;touch-action:none}
+#lb img.aft{display:block;max-width:94vw;max-height:80svh;object-fit:contain;border-radius:4px;
+  box-shadow:0 30px 80px -30px rgba(20,10,20,.38)}
+#lb img.bef{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;
+  transition:opacity .18s;border-radius:4px}
+#lb.hold img.bef{opacity:1}
+#lb .lbhint{position:absolute;top:20px;left:0;right:0;text-align:center;font-size:11px;
+  letter-spacing:.18em;color:#a8a2ad}
+#lb .lbhint i{font-style:normal;display:inline-block;padding:7px 13px;border-radius:100px;background:#f2eef4;color:#6f6875}
+#lb .lbnum{position:absolute;bottom:34px;left:0;right:0;text-align:center;font-size:12px;letter-spacing:.22em;color:#6f6875}
+#lb .lbx{position:absolute;top:16px;right:16px;width:40px;height:40px;border:0;border-radius:50%;
+  background:#f2eef4;color:#4a4450;font-size:16px;cursor:pointer}
+
+/* 作品网格 */
+.gal{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(min-width:700px){.gal{grid-template-columns:repeat(3,1fr);gap:16px}}
+.it{position:relative;display:block;padding:0;border:0;background:var(--paper);cursor:pointer;
+  aspect-ratio:4/5;overflow:hidden;border-radius:14px;box-shadow:0 10px 28px -18px rgba(20,10,30,.4);
+  transition:transform .5s cubic-bezier(.19,1,.22,1),box-shadow .5s;
+  clip-path:inset(10% 6% 10% 6% round 14px)}
+.it.in{clip-path:inset(0 0 0 0 round 14px);transition:clip-path 1s cubic-bezier(.19,1,.22,1),transform .5s,box-shadow .5s}
+.it:active{transform:scale(.98)}
+@media(hover:hover){.it:hover{transform:translateY(-4px);box-shadow:0 22px 46px -22px rgba(20,10,30,.45)}}
+.it img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);transition:transform 1.6s cubic-bezier(.19,1,.22,1)}
+.it.in img{transform:scale(1)}
+.it::after{content:"对比";position:absolute;right:8px;bottom:8px;font-size:10px;letter-spacing:.16em;
+  padding:5px 9px;border-radius:100px;background:rgba(255,255,255,.9);color:#6f6875;
+  box-shadow:0 4px 12px -6px rgba(20,10,30,.35)}
 
 /* 对比卡 */
 .grid-g{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
-@media(max-width:680px){.grid-g{grid-template-columns:1fr;gap:26px}}
-.cmp{position:relative;aspect-ratio:4/5;overflow:hidden;border-radius:18px;background:var(--paper);
+@media(max-width:680px){.grid-g{grid-template-columns:1fr;gap:26px}}.cmp{position:relative;aspect-ratio:4/5;overflow:hidden;border-radius:18px;background:var(--paper);
   cursor:pointer;touch-action:auto;user-select:none;box-shadow:var(--sh);
   transition:box-shadow .5s,transform .5s;clip-path:inset(9% 5% 9% 5% round 18px)}
 .cmp.in{clip-path:inset(0 0 0 0 round 18px);transition:clip-path 1.2s cubic-bezier(.19,1,.22,1),box-shadow .5s,transform .5s}
@@ -250,16 +270,16 @@ footer{position:relative;z-index:2;text-align:center;padding:36px 22px 48px;font
   <div class="wrap">
     <div class="head rv">
       <div class="num">01 / 作品</div>
-      <h2>拖动看前后</h2>
-      <p>左边是原片，右边是成图。横向拖一下能对比，直接点开是放大看整张。</p>
+      <h2>点开看，按住对比</h2>
+      <p>点一张打开大图，左右滑看下一张；想对比就按住不放，松手回到成图。</p>
     </div>
-    <div class="grid-g">
-      <div class="cmp rv" data-i="1"><img class="before" src="images/p1-a.jpg" alt=""><img class="after" src="images/p1-b.jpg" alt=""><div class="bar"></div><div class="knob">◀▶</div><span class="tag l">原片</span><span class="tag r">成图</span></div>
-      <div class="cmp rv" data-i="2"><img class="before" src="images/p2-a.jpg" alt=""><img class="after" src="images/p2-b.jpg" alt=""><div class="bar"></div><div class="knob">◀▶</div><span class="tag l">原片</span><span class="tag r">成图</span></div>
-      <div class="cmp rv" data-i="3"><img class="before" src="images/p3-a.jpg" alt=""><img class="after" src="images/p3-b.jpg" alt=""><div class="bar"></div><div class="knob">◀▶</div><span class="tag l">原片</span><span class="tag r">成图</span></div>
-      <div class="cmp rv" data-i="4"><img class="before" src="images/p4-a.jpg" alt=""><img class="after" src="images/p4-b.jpg" alt=""><div class="bar"></div><div class="knob">◀▶</div><span class="tag l">原片</span><span class="tag r">成图</span></div>
-      <div class="cmp rv" data-i="5"><img class="before" src="images/p5-a.jpg" alt=""><img class="after" src="images/p5-b.jpg" alt=""><div class="bar"></div><div class="knob">◀▶</div><span class="tag l">原片</span><span class="tag r">成图</span></div>
-      <div class="cmp rv" data-i="6"><img class="before" src="images/p6-a.jpg" alt=""><img class="after" src="images/p6-b.jpg" alt=""><div class="bar"></div><div class="knob">◀▶</div><span class="tag l">原片</span><span class="tag r">成图</span></div>
+    <div class="gal" id="gal">
+      <button class="it rv" data-i="1"><img src="images/p1-b.jpg" alt="作品 1"></button>
+      <button class="it rv" data-i="2"><img src="images/p2-b.jpg" alt="作品 2"></button>
+      <button class="it rv" data-i="3"><img src="images/p3-b.jpg" alt="作品 3"></button>
+      <button class="it rv" data-i="4"><img src="images/p4-b.jpg" alt="作品 4"></button>
+      <button class="it rv" data-i="5"><img src="images/p5-b.jpg" alt="作品 5"></button>
+      <button class="it rv" data-i="6"><img src="images/p6-b.jpg" alt="作品 6"></button>
     </div>
   </div>
 </section>
@@ -323,9 +343,13 @@ footer{position:relative;z-index:2;text-align:center;padding:36px 22px 48px;font
 <footer>© 桂圆肉 · 场照后期</footer>
 
 <div id="lb">
-  <div class="lbhint"><i>点一下关上 · 左右滑看别的</i></div>
-  <img id="lbimg" alt="">
+  <div class="lbhint"><i>左右滑换张 · 按住看原片</i></div>
+  <div class="lbstage">
+    <img class="aft" id="lbA" alt="">
+    <img class="bef" id="lbB" alt="">
+  </div>
   <div class="lbnum" id="lbnum"></div>
+  <button class="lbx" id="lbx" aria-label="关闭">✕</button>
 </div>
 
 <script>
@@ -347,84 +371,63 @@ addEventListener('scroll',()=>{
   prog.style.width=(p*100)+'%';
 },{passive:true});
 
-/* 对比滑块 + 点开大图 */
-const cmps=[...document.querySelectorAll('.cmp')];
+/* 作品网格 + 大图查看器 */
+const items=[...document.querySelectorAll('.it')];
+const N=items.length;
 const lbox=document.getElementById('lb');
-const lbimg=document.getElementById('lbimg');
+const lbA=document.getElementById('lbA');
+const lbB=document.getElementById('lbB');
 const lbnum=document.getElementById('lbnum');
-let lbIdx=0;
+let idx=0;
+
+function src(i,kind){ return 'images/p'+items[i].dataset.i+'-'+kind+'.jpg'; }
+function render(){
+  lbA.src=src(idx,'b');
+  lbB.src=src(idx,'a');
+  lbnum.textContent=(idx+1)+' / '+N;
+}
 function openLB(i){
-  lbIdx=(i+cmps.length)%cmps.length;
-  lbimg.src=cmps[lbIdx].querySelector('.after').getAttribute('src');
-  lbnum.textContent=(lbIdx+1)+' / '+cmps.length;
+  idx=(i+N)%N; render();
   lbox.classList.add('on');
   document.body.style.overflow='hidden';
 }
 function closeLB(){
-  lbox.classList.remove('on');
+  lbox.classList.remove('on','hold');
   document.body.style.overflow='';
-  setTimeout(()=>{lbimg.src=''},300);
 }
-lbox.addEventListener('click',()=>{ if(lbSwiped){lbSwiped=false;return} closeLB(); });
+if(lbox){
+  items.forEach((it,i)=>it.addEventListener('click',()=>openLB(i)));
+  document.getElementById('lbx').addEventListener('click',closeLB);
+  lbox.addEventListener('click',e=>{ if(e.target===lbox) closeLB(); });
 
-cmps.forEach((cmp,idx)=>{
-  cmp.style.setProperty('--p','48%');
-  const set=v=>cmp.style.setProperty('--p',Math.max(0,Math.min(100,v))+'%');
-  const posX=e=>{
-    const r=cmp.getBoundingClientRect();
-    return (e.clientX-r.left)/r.width*100;
+  const stage=lbox.querySelector('.lbstage');
+  let sx=0,sy=0,dx=0,holdTimer=null,holding=false;
+  stage.addEventListener('pointerdown',e=>{
+    sx=e.clientX; sy=e.clientY; dx=0;
+    holdTimer=setTimeout(()=>{holding=true;lbox.classList.add('hold')},170);
+  });
+  stage.addEventListener('pointermove',e=>{
+    dx=e.clientX-sx;
+    if(Math.abs(dx)>10||Math.abs(e.clientY-sy)>10){
+      clearTimeout(holdTimer);
+      if(holding){holding=false;lbox.classList.remove('hold')}
+    }
+  });
+  const finish=e=>{
+    clearTimeout(holdTimer);
+    if(holding){holding=false;lbox.classList.remove('hold')}
+    if(Math.abs(dx)>60){ openLB(idx+(dx<0?1:-1)) }
+    dx=0;
   };
-  let sx=0,sy=0,pulling=false,decided=false,moved=0,swiped=0;
-
-  cmp.addEventListener('pointerdown',e=>{
-    if(!e.target.closest('.knob')){ moved=0; swiped=0; return; }  /* 只有把手能拖 */
-    pulling=true; moved=0; swiped=e.clientX;
-    e.stopPropagation();
+  stage.addEventListener('pointerup',finish);
+  stage.addEventListener('pointercancel',finish);
+  document.addEventListener('keydown',e=>{
+    if(!lbox.classList.contains('on'))return;
+    if(e.key==='Escape')closeLB();
+    if(e.key==='ArrowRight')openLB(idx+1);
+    if(e.key==='ArrowLeft')openLB(idx-1);
   });
-  addEventListener('pointermove',e=>{
-    if(!pulling)return;
-    if(Math.abs(e.clientX-swiped)>2) moved=1;
-    set(posX(e));
-  });
-  addEventListener('pointerup',()=>{ pulling=false; setTimeout(()=>{moved=0},160); });
-  addEventListener('pointercancel',()=>{ pulling=false; });
-
-  /* 点图放大（没拖过把手才算点） */
-  cmp.addEventListener('click',()=>{ if(moved)return; openLB(idx); });
-
-  /* 进入视口自动演示一次 */
-  const auto=new IntersectionObserver(es=>{
-    es.forEach(e=>{
-      if(!e.isIntersecting)return;
-      auto.unobserve(cmp);
-      setTimeout(()=>{
-        let f=0;
-        const step=()=>{
-          f++;const k=f/44;
-          const v=k<.5?48+(20-48)*(k*2):20+(48-20)*((k-.5)*2);
-          set(v);
-          if(f<44)requestAnimationFrame(step);
-        };
-        requestAnimationFrame(step);
-      },280+idx*110);
-    });
-  },{threshold:.45});
-  auto.observe(cmp);
-});
-
-/* 大图左右滑 */
-let lbx=0,lbSwiped=false;
-lbox.addEventListener('pointerdown',e=>{lbx=e.clientX;lbSwiped=false});
-lbox.addEventListener('pointerup',e=>{
-  const d=e.clientX-lbx;
-  if(Math.abs(d)>50){lbSwiped=true;openLB(lbIdx+(d<0?1:-1))}
-});
-document.addEventListener('keydown',e=>{
-  if(!lbox.classList.contains('on'))return;
-  if(e.key==='Escape')closeLB();
-  if(e.key==='ArrowRight')openLB(lbIdx+1);
-  if(e.key==='ArrowLeft')openLB(lbIdx-1);
-});
+}
 
 /* 鼠标光晕 */
 const spot=document.getElementById('spot');
