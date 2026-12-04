@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
@@ -9,7 +9,7 @@
 <meta property="og:title" content="桂圆肉 · 场照后期">
 <meta property="og:description" content="场照后期 / 双张合成 / 原图质感提升。">
 <meta name="theme-color" content="#ffffff">
-<script>window.__PAGE_V='20261205b'</script>
+<script>window.__PAGE_V='20261205c'</script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 :root{
@@ -46,13 +46,16 @@ img{display:block;max-width:100%}
 
 /* 背景 */
 #bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
-#bg .orb{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55}
-#bg .o1{width:60vmax;height:60vmax;left:-18vmax;top:-22vmax;
-  background:radial-gradient(circle,#ffe3ee,transparent 68%);animation:d1 26s ease-in-out infinite}
-#bg .o2{width:50vmax;height:50vmax;right:-16vmax;top:18vh;
-  background:radial-gradient(circle,#eae4ff,transparent 68%);animation:d2 32s ease-in-out infinite}
-#bg .o3{width:46vmax;height:46vmax;left:24vw;bottom:-22vmax;
-  background:radial-gradient(circle,#fff2da,transparent 68%);animation:d3 38s ease-in-out infinite}
+#bg .orb{position:absolute;border-radius:50%}
+#bg .o1{width:72vmax;height:72vmax;left:-22vmax;top:-26vmax;
+  background:radial-gradient(closest-side,#ffe3ee,rgba(255,227,238,.35) 45%,rgba(255,255,255,0) 72%);
+  animation:d1 26s ease-in-out infinite}
+#bg .o2{width:62vmax;height:62vmax;right:-20vmax;top:16vh;
+  background:radial-gradient(closest-side,#eae4ff,rgba(234,228,255,.32) 45%,rgba(255,255,255,0) 72%);
+  animation:d2 32s ease-in-out infinite}
+#bg .o3{width:56vmax;height:56vmax;left:26vw;bottom:-26vmax;
+  background:radial-gradient(closest-side,#fff2da,rgba(255,242,218,.34) 45%,rgba(255,255,255,0) 72%);
+  animation:d3 38s ease-in-out infinite}
 @keyframes d1{50%{transform:translate(8vmax,6vmax) scale(1.1)}}
 @keyframes d2{50%{transform:translate(-7vmax,-5vmax) scale(1.08)}}
 @keyframes d3{50%{transform:translate(5vmax,-7vmax) scale(1.14)}}
@@ -71,8 +74,7 @@ img{display:block;max-width:100%}
 /* 顶栏 */
 .top{position:fixed;top:0;left:0;right:0;z-index:30;display:flex;align-items:center;justify-content:space-between;
   padding:16px 24px;font-size:12.5px;letter-spacing:.16em;color:var(--dim);
-  background:linear-gradient(180deg,rgba(255,255,255,.92),rgba(255,255,255,0));
-  backdrop-filter:blur(8px)}
+  background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(255,255,255,0))}
 .top b{color:var(--ink);letter-spacing:.34em;font-weight:700}
 .top .dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:#2ec07a;margin-right:8px;
   box-shadow:0 0 0 3px rgba(46,192,122,.16);animation:pulse 2.2s infinite}
@@ -138,9 +140,9 @@ section{padding:104px 0;position:relative}
 
 /* 对比卡 */
 .grid-g{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
-@media(max-width:680px){.grid-g{grid-template-columns:1fr;gap:16px}}
+@media(max-width:680px){.grid-g{grid-template-columns:1fr;gap:26px}}
 .cmp{position:relative;aspect-ratio:4/5;overflow:hidden;border-radius:18px;background:var(--paper);
-  cursor:ew-resize;touch-action:pan-y;user-select:none;box-shadow:var(--sh);
+  cursor:pointer;touch-action:auto;user-select:none;box-shadow:var(--sh);
   transition:box-shadow .5s,transform .5s;clip-path:inset(9% 5% 9% 5% round 18px)}
 .cmp.in{clip-path:inset(0 0 0 0 round 18px);transition:clip-path 1.2s cubic-bezier(.19,1,.22,1),box-shadow .5s,transform .5s}
 .cmp:hover{box-shadow:0 26px 64px -28px rgba(20,10,30,.34);transform:translateY(-3px)}
@@ -151,9 +153,11 @@ section{padding:104px 0;position:relative}
 .cmp .bar{position:absolute;top:0;bottom:0;left:var(--p,50%);width:2px;background:#fff;pointer-events:none;
   box-shadow:0 0 0 .5px rgba(0,0,0,.10),0 0 22px rgba(255,255,255,.9)}
 .cmp .knob{position:absolute;top:50%;left:var(--p,50%);transform:translate(-50%,-50%);
-  width:46px;height:46px;border-radius:50%;background:#fff;pointer-events:none;display:grid;place-items:center;
-  color:#2a2330;font-size:12px;letter-spacing:-1px;
-  box-shadow:0 8px 24px -6px rgba(20,10,30,.45),0 0 0 1px rgba(20,10,20,.06)}
+  width:56px;height:56px;border-radius:50%;background:#fff;display:grid;place-items:center;
+  color:#2a2330;font-size:13px;letter-spacing:-1px;cursor:ew-resize;touch-action:none;
+  box-shadow:0 8px 24px -6px rgba(20,10,30,.45),0 0 0 1px rgba(20,10,20,.06);
+  transition:transform .25s}
+.cmp:hover .knob{transform:translate(-50%,-50%) scale(1.06)}
 .cmp .tag{position:absolute;top:14px;font-size:10px;letter-spacing:.22em;padding:6px 11px;border-radius:100px;
   background:rgba(255,255,255,.9);color:#4a4450;pointer-events:none;
   box-shadow:0 4px 14px -6px rgba(20,10,30,.3)}
@@ -370,35 +374,23 @@ cmps.forEach((cmp,idx)=>{
     const r=cmp.getBoundingClientRect();
     return (e.clientX-r.left)/r.width*100;
   };
-  let sx=0,sy=0,pulling=false,decided=false,moved=0;
+  let sx=0,sy=0,pulling=false,decided=false,moved=0,swiped=0;
 
   cmp.addEventListener('pointerdown',e=>{
-    if(e.pointerType==='mouse'){ pulling=true; decided=true; moved=0; }
-    else { sx=e.clientX; sy=e.clientY; pulling=false; decided=false; moved=0; }
+    if(!e.target.closest('.knob')){ moved=0; swiped=0; return; }  /* 只有把手能拖 */
+    pulling=true; moved=0; swiped=e.clientX;
+    e.stopPropagation();
   });
-  cmp.addEventListener('pointermove',e=>{
-    if(e.pointerType==='mouse'){
-      if(!pulling)return;
-      moved++; set(posX(e)); return;
-    }
-    if(!decided){
-      const dx=e.clientX-sx, dy=e.clientY-sy;
-      if(Math.abs(dx)<10&&Math.abs(dy)<10) return;
-      decided=true;
-      pulling=Math.abs(dx)>Math.abs(dy);
-      if(!pulling) return;          /* 竖着滑就让页面滚 */
-    }
-    if(!pulling) return;
-    moved++; set(posX(e));
+  addEventListener('pointermove',e=>{
+    if(!pulling)return;
+    if(Math.abs(e.clientX-swiped)>2) moved=1;
+    set(posX(e));
   });
-  const end=()=>{
-    const wasPull=pulling&&moved>4;
-    pulling=false;
-    if(!wasPull) openLB(idx);
-  };
-  cmp.addEventListener('pointerup',end);
-  cmp.addEventListener('pointercancel',()=>{pulling=false;decided=false});
-  cmp.addEventListener('pointerleave',()=>{pulling=false});
+  addEventListener('pointerup',()=>{ pulling=false; setTimeout(()=>{moved=0},160); });
+  addEventListener('pointercancel',()=>{ pulling=false; });
+
+  /* 点图放大（没拖过把手才算点） */
+  cmp.addEventListener('click',()=>{ if(moved)return; openLB(idx); });
 
   /* 进入视口自动演示一次 */
   const auto=new IntersectionObserver(es=>{
@@ -495,7 +487,7 @@ addEventListener('scroll',()=>{
   if(!cv||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
   const ctx=cv.getContext('2d');
   let W=0,H=0,dpr=Math.min(devicePixelRatio||1,2);
-  const N=34,ps=[];
+  const N=16,ps=[];
   const colors=['rgba(232,72,127,','rgba(109,84,255,','rgba(255,179,71,'];
   function resize(){
     W=cv.clientWidth;H=cv.clientHeight;
@@ -516,6 +508,8 @@ addEventListener('scroll',()=>{
   }
   let t=0;
   (function loop(){
+    requestAnimationFrame(loop);
+    if(document.hidden) return;
     t+=.012;
     ctx.clearRect(0,0,W,H);
     for(const p of ps){
@@ -527,7 +521,6 @@ addEventListener('scroll',()=>{
       ctx.arc(x,p.y,p.r,0,Math.PI*2);
       ctx.fill();
     }
-    requestAnimationFrame(loop);
   })();
 })();
 
